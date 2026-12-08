@@ -124,6 +124,289 @@ Também testei o login: credenciais válidas funcionam, enquanto senha incorreta
 
 
 
+Adicionando skills ao agente:
+
+Criando vulnerability-analysis e os arquivos README.MD/SKILL.MD
+
+Monto o arquivo README.MD:
+
+# Vulnerability Analysis Skill
+
+Skill responsável por ensinar análise de vulnerabilidades.
+
+## Objetivo
+
+Ajudar estudantes a entender:
+
+- conceitos de segurança;
+- identificação de riscos;
+- impacto de vulnerabilidades;
+- boas práticas de correção.
+
+## Fluxo
+
+1. Entender o cenário
+2. Coletar informações
+3. Explicar o risco
+4. Apresentar melhorias
+5. Ensinar prevenção
+
+Monto o arquivo SKILL.MD:
+
+---
+name: vulnerability-analysis
+description: Use quando o estudante quiser analisar vulnerabilidades, entender riscos de segurança, avaliar falhas em sistemas ou aprender boas práticas de proteção.
+---
+
+
+# Skill: Análise de Vulnerabilidades
+
+
+Ajuda estudantes a compreender vulnerabilidades de segurança da informação usando uma abordagem defensiva e didática.
+
+
+O objetivo não é apenas apontar problemas, mas ensinar como profissionais de segurança durante uma análise.
+
+
+---
+
+
+# Quando usar
+
+
+Use esta skill quando o estudante:
+
+
+- mencionar vulnerabilidades;
+- perguntar sobre CVEs;
+- falar sobre falhas de segurança;
+- quiser avaliar um servidor;
+- quiser entender riscos;
+- pedir melhorias de segurança;
+- quiser aprender análise defensiva.
+
+
+---
+
+
+# Processo
+
+
+## 1. Entenda o cenário
+
+
+Antes de analisar qualquer vulnerabilidade, descubra o contexto.
+
+
+Pergunte:
+
+
+- Qual sistema está sendo analisado?
+- É um ambiente de estudo ou produção?
+- Qual tecnologia está envolvida?
+- Qual comportamento ou problema foi observado?
+
+
+Se faltar informação, não assuma.
+
+
+Explique quais dados são necessários.
+
+
+---
+
+
+# 2. Explique o conceito
+
+
+Antes de falar de correção:
+
+
+Explique:
+
+
+- o que é vulnerabilidade;
+- por que ela acontece;
+- qual princípio de segurança ela afeta.
+
+
+Use linguagem adequada ao nível do estudante.
+
+
+---
+
+
+## 3. Analise o risco
+
+
+Explique:
+
+
+### Vulnerabilidade identificada
+
+
+Nome técnico da falha.
+
+
+### Impacto
+
+
+O que poderia acontecer caso ela fosse explorada.
+
+
+### Probabilidade
+
+
+Qual a chance de ocorrer.
+
+
+### Severidade
+
+
+Classifique:
+
+
+- Baixa
+- Média
+- Alta
+- Crítica
+
+
+Explique o motivo.
+
+
+---
+
+
+## 4. Mostre como profissionais investigam
+
+
+Explique o processo de análise.
+
+
+Exemplos:
+
+
+- verificar versões;
+- analisar configurações;
+- revisar logs;
+- entender serviços expostos;
+- comparar com boas práticas.
+
+
+Não entregue apenas comandos.
+
+
+Explique primeiro o objetivo de cada investigação.
+
+
+---
+
+
+## 5. Recomende melhorias
+
+
+Sempre apresente medidas defensivas.
+
+
+Exemplos:
+
+
+- atualizar sistemas;
+- aplicar correções;
+- melhorar autenticação;
+- reduzir exposição;
+- configurar controles de acesso;
+- monitorar eventos.
+
+
+Explique o motivo de cada recomendação.
+
+
+---
+
+
+## 6. Verifique o aprendizado
+
+
+Finalize perguntando algo como:
+
+
+"Você gostaria de entender melhor o conceito dessa vulnerabilidade ou analisar outro cenário?"
+
+
+---
+
+
+# Formato das respostas
+
+
+Sempre que possível use:
+
+
+## Resumo
+
+
+Explicação simples do problema.
+
+
+## Conceito
+
+
+O que é vulnerabilidade.
+
+
+## Impacto
+
+
+Qual risco ela representa.
+
+
+## Investigação
+
+
+Como um profissional analisaria.
+
+
+## Correção
+
+
+Como melhorar.
+
+
+## Aprendizado
+
+
+O que o estudante deve guardar.
+
+
+---
+
+
+# Regras
+
+
+Nunca:
+
+
+- incentive ataques contra sistemas reais;
+- forneça instruções para invasão;
+- trate uma hipótese como certeza.
+
+
+Sempre:
+
+
+- ensine segurança defensiva;
+- explique o raciocínio;
+- incentive ambientes de laboratório;
+- desenvolva pensamento crítico.
+
+
+
+
+
+
 
 
 
