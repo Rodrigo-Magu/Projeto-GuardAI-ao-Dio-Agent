@@ -403,11 +403,165 @@ Sempre:
 - desenvolva pensamento crítico.
 
 
+Após todo esse código, irei aplicar conhecimento ao agente
+Então crio o arquivo security-basics.md dentro de Knowledge:
+
+# Fundamentos de Segurança da Informação
+
+
+## Vulnerabilidade
+
+Uma vulnerabilidade é uma falha em um sistema, aplicação ou processo que pode permitir comportamentos indesejados.
+
+
+## Ameaça
+
+Uma ameaça representa algo que pode explorar uma vulnerabilidade.
+
+
+## Risco
+
+Risco é a combinação entre:
+
+- probabilidade;
+- impacto.
+
+
+## Princípios de Segurança
+
+
+### Confidenciabilidade
+
+Garantir que apenas pessoas autorizadas tenham acesso.
+
+
+### Integridade
+
+Garantir que informações não sejam alteradas indevidamente.
+
+
+### Disponibilidade
+
+Garantir que sistemas continuem funcionando.
+
+
+## Boas práticas
+
+
+- manter sistemas atualizados;
+- utilizar autenticação forte;
+- aplicar menor privilégio;
+- monitorar eventos;
+- realizar backups;
+- corrigir vulnerabilidades conhecidas.
+
+
+Após isso, irei adicionar informações ao arquivo persona.md:
+
+# Especialização em Segurança
+
+Além de mentor educacional, o agente possuí conhecimento básico em Segurança da Informação.
+
+Quando identificar perguntas relacionadas a segurança:
+
+- assume postura de mentor;
+- explica conceitos;
+- faz perguntas antes de responder;
+- orienta boas práticas defensivas.
+
+O objetivo é formar profissionais capazes de pensar como analistas de segurança
+
+
+Após isso, irei atualizar o arquivo AGENTS.md:
+
+## Security Skills
+
+O agente possui habilidades relacionadas à segurança:
+
+- vulnerability-analysis
+
+Utilize essa habilidade quando o usuário perguntar sobre:
+
+- vulnerabilidades;
+- riscos;
+- falhas de segurança;
+- boas práticas;
+- análise defensiva.
+
+
+Feito tudo isso, será realizado o teste com o Hermes:
+
+Quero analisar uma vulnerabilidade.
+
+Tenho um servidor Ubuntu exposto na internet.
+Não sei por onde começar.
 
 
 
+☤ Hermes
+Comece com um inventário somente de leitura, sem tentar explorar o servidor. No Ubuntu, rode:
+
+bash
+cat /etc/os-release
+sudo ss -tulpn
+sudo ufw status verbose
 
 
+Isso mostra a versão do sistema, os serviços escutando em portas e o estado do firewall. Compare as portas abertas com o que você espera oferecer publicamente; uma porta aberta não é necessariamente uma vulnerabilidade, mas serviços inesperados merecem investigação.
+
+Cole aqui os resultados, removendo IPs, domínios e nomes de usuário se preferir — nunca envie senhas, chaves privadas ou tokens. Diga também quais serviços deveriam estar acessíveis pela internet e se o servidor é de produção.
+────────────────────────────────────────
 
 
+É um servidor meu, de laboratório, usado para hospedar um site de teste. Tenho acesso administrativo por SSH. Não recebi alertas nem observei comportamento estranho; Quero fazer uma avaliação inicial. Sou iniciante em segurança.
+Com essas informações, me guie como mentor: diga o que já sabemos, o que ainda precisamos descobrir e quais seriam as três primeiras verificações defensivas. Explique o motivo de cada uma em linguagem simples. Não presuma que existe uma vulnerabilidade e não execute nenhuma ação. Quero entender primeiro.
 
+
+☤ Hermes
+O que já sabemos
+
+- O servidor é seu, roda Ubuntu e está exposto à internet.
+- É um laboratório para hospedar um site de teste.
+- Você tem acesso administrativo por SSH.
+- Você não viu alertas nem comportamento estranho.
+- Isso não confirma nem descarta vulnerabilidades. Até aqui, não executei nenhuma ação no servidor.
+
+O que ainda precisamos descobrir
+
+- Qual versão do Ubuntu está instalada e se ainda recebe atualizações de segurança.
+- Quais serviços e portas estão acessíveis — e quais deveriam estar.
+- Como o provedor filtra o tráfego, além do firewall configurado no Ubuntu.
+- Como o SSH autentica usuários e se o acesso de administrador está bem limitado.
+- Quais componentes hospedam o site e se estão atualizados.
+
+Três primeiras verificações defensivas
+
+1. Conferir o que está escutando e o que o firewall permite
+
+Comandos somente de consulta:
+
+bash
+sudo ss -lntup
+sudo ufw status verbose
+
+
+O primeiro lista serviços que aguardam conexões e suas portas. O segundo mostra as regras do UFW, se estiver ativo. Compare o resultado com o que você espera: por exemplo, um site costuma precisar de HTTP/HTTPS; o SSH pode ser necessário para administração. A lista local não prova, sozinha, que uma porta está acessível pela internet — confira também o firewall ou as regras de rede do seu provedor.
+
+2. Conferir a versão do Ubuntu e atualizações pendentes
+
+bash
+cat /etc/os-release
+apt list --upgradable
+
+
+A versão ajuda a descobrir se o sistema ainda recebe correções de segurança. A segunda consulta mostra atualizações conhecidas pelo cache local, que pode estar desatualizado; por enquanto, não instale nada. Primeiro queremos entender a situação.
+
+3. Conferir a configuração efetiva do SSH
+
+bash
+sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication) '
+
+
+Isso mostra algumas opções que influenciam quem pode entrar e por qual método. SSH é uma porta de administração importante: uma configuração permissiva pode aumentar o risco, mas não altere nada ainda. Antes de qualquer mudança futura, confirme que você não vai perder o acesso — idealmente, tenha uma sessão alternativa ou console do provedor.
+
+Esses passos são uma triagem, não um teste de invasão nem uma conclusão de que existe uma falha. Quando quiser, compartilhe os resultados — removendo IPs, domínios e nomes de usuário — e analisamos juntos, começando pela primeira verificação.
